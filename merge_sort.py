@@ -10,16 +10,19 @@ def merge_sort(scores):
 
     return merge(left, right) # writing this later
 
-
 def merge(left, right):
     # combine the 2 sorted lists
     result = []
-    if left[0] >= right[0]:
-        result.append(left[0])
-        result.append(right[0])
-    else:
-        result.append(right[0])
-        result.append(left[0])
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] >= right[j]:   # descending order: higher score first
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
     return result
 
 
