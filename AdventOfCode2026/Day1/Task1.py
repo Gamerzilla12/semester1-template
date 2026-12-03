@@ -8,6 +8,7 @@ with open("input.txt", "r", encoding="utf-8") as file:
         else:
             ids[id] = 1
     sorted = list(dict(sorted(ids.items(), key=lambda item: item[1], reverse=True)).keys())
+    
     acc = 1
     for k in sorted[:3]:
         acc *= int(k)
